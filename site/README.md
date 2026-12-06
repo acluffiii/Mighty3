@@ -22,8 +22,8 @@ privacy.html            Website privacy policy
 assets/css/site.css     All styles (light and dark mode)
 assets/img/             Logos and app icons
 .htaccess               Hostinger/Apache settings: https redirect, 404 page, caching (hidden file)
-build-zip.sh            Rebuilds sunovabit-site.zip after you edit anything
-sunovabit-site.zip      Ready-to-upload bundle for Hostinger
+build-zip.sh            Rebuilds the dated zip after you edit anything
+sunovabit-site-YYYY-MM-DD.zip  Ready-to-upload bundle for Hostinger (named with its build date)
 ```
 
 ## URLs for App Store Connect
@@ -41,14 +41,14 @@ sunovabit-site.zip      Ready-to-upload bundle for Hostinger
 
 Hostinger supports everything this site uses: plain HTML pages, the PHP contact form, and the `.htaccess` settings file (https and www redirects, the custom 404 page, and the old `/preload/` links forwarding to `/preloader/`).
 
-1. **Upload:** in **hPanel**, go to **Websites**, click **Dashboard** for sunovabit.org, then open **File Manager** and the **`public_html`** folder. Delete Hostinger's placeholder page (`default.php` or `index.php`). Click **Upload**, choose **File**, and pick `sunovabit-site.zip`.
-2. **Extract:** right-click the zip, choose **Extract**, and extract straight into `public_html` (not a subfolder). Delete the zip. `public_html` should now hold `index.html` and the folders `assets`, `contact`, `dentdog`, `mowmoney` and `preloader`. The `.htaccess` file is hidden by default.
+1. **Upload:** in **hPanel**, go to **Websites**, click **Dashboard** for sunovabit.org, then open **File Manager** and the **`public_html`** folder. Delete Hostinger's placeholder page (`default.php` or `index.php`). Click **Upload**, choose **File**, and pick the newest `sunovabit-site-YYYY-MM-DD.zip`.
+2. **Extract:** right-click the zip, choose **Extract**, and extract straight into `public_html` (not a subfolder). Delete the zip. `public_html` should now hold `index.html` and the folders `assets`, `contact`, `dentdog`, `metrictrader`, `mowmoney`, `ovayonder` and `preloader`. The `.htaccess` file is hidden by default.
 3. **SSL:** under **Security → SSL**, the free certificate should show **Active**. Hostinger usually turns it on automatically within an hour.
 4. **Domain:** if sunovabit.org was bought somewhere else, change its nameservers to the ones hPanel shows under **Domains**. It can take up to 24 hours to work everywhere.
 5. **Contact form:** under **Emails**, create `no-reply@sunovabit.org` (the address the form sends from). Then send a test message from `https://sunovabit.org/contact/` and check your iCloud inbox, including **Junk**.
 6. **Test the pages:** open `https://sunovabit.org`, `https://sunovabit.org/dentdog/`, and `https://sunovabit.org/nope` (you should see the "Well, that's a sunovabit." page). Then paste the URLs above into App Store Connect.
 
-**Updating the site later:** run `bash site/build-zip.sh`, then upload and extract the new zip over the old files in `public_html`, saying yes to overwrite.
+**Updating the site later:** run `bash site/build-zip.sh`, then upload and extract the new dated zip over the old files in `public_html`, saying yes to overwrite.
 
 ## Option B: Hosting it free on GitHub Pages (about 15 minutes)
 
