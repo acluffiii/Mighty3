@@ -15,8 +15,9 @@ const TOPICS = [
     'mowmoney' => 'Mow Money',
     'preloader' => 'Preloader',
     'ovayonder' => 'OvaYonder',
+    'metrictrader' => 'Metric Trader',
     'custom'   => 'Custom project / business inquiry',
-    'launch'   => 'Mow Money launch list',
+    'launch'   => 'App launch list',
 ];
 const MAX_PER_HOUR = 5;
 
@@ -32,6 +33,7 @@ const RETURN_PAGES = [
     'mowmoney'  => '/mowmoney/support.html',
     'preloader' => '/preloader/support/',
     'ovayonder' => '/ovayonder/support/',
+    'metrictrader' => '/metrictrader/support.html',
 ];
 
 function fail(string $code): void {
