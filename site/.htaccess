@@ -22,7 +22,17 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # DentDOG PDR App Clip link: https://sunovabit.org/estimate (with or without a slash or a
+  # ?query) shows estimate.html in place, with no redirect, as Apple expects.
+  RewriteRule ^estimate/?$ estimate.html [L]
 </IfModule>
+
+# Apple fetches this file to learn which App Clip the /estimate link opens.
+# It must be served as JSON over https with no redirect.
+<Files "apple-app-site-association">
+  ForceType application/json
+</Files>
 
 # Compress text files so pages load faster
 <IfModule mod_deflate.c>
